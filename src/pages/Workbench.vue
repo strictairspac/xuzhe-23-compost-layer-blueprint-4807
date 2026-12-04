@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { meta } from '../core/workspace'
+import { meta, rowTime } from '../core/workspace'
 import { controls, scenarios } from '../domain/controls'
 import { useWorkspace, workspace } from '../store'
 import FieldInput from '../components/FieldInput.vue'
@@ -26,11 +26,15 @@ function submit() {
   const selected = app.state.items.filter(item => !excluded.value.includes(item.id)).map(item => item.id)
   error.value = workspace.run(values.value, scenarios[scenarioIndex.value].name, selected)
 }
+function recompute() {
+  if (!run.value) return
+  error.value = workspace.recompute(run.value.id)
+}
 </script>
 
 <template>
   <main>
-    <SectionHead :title="meta.modules[2]" hint="选择方案与输入记录，生成可以复核的结果。" />
+    <SectionHead :title="meta.modules[2]" hint="雨后各袋含水率按区间估计，称量单在区间的任意组合下都须达标。" />
     <div class="work-grid">
       <form class="panel" novalidate @submit.prevent="submit">
         <h2>演算方案</h2><ScenarioPicker :active="scenarioIndex" @choose="choose" />
@@ -46,8 +50,19 @@ function submit() {
         </div>
         <p v-if="error" class="feedback" role="alert">{{ error }}</p>
       </form>
-      <ResultPanel v-if="run" :result="run.result" />
-      <section v-else class="panel"><h2>等待演算</h2><p>{{ meta.method }}</p></section>
+      <div class="result-stack">
+        <section v-if="run && run.status === 'invalid'" class="panel invalid-banner" role="alert">
+          <h2>称量单已失效 · 不可领料</h2>
+          <p>{{ run.invalidReason }}</p>
+          <p class="muted">失效时间：{{ rowTime(run.at) }}。复算通过后本单才恢复有效；中断后重新打开仍保留该失效状态。</p>
+          <div class="actions">
+            <AppButton primary :disabled="app.state.role === 'reader'" @click="recompute">立即复算</AppButton>
+            <span class="muted">复算前请勿持本单领料</span>
+          </div>
+        </section>
+        <ResultPanel v-if="run" :result="run.result" />
+        <section v-else class="panel"><h2>等待演算</h2><p>{{ meta.method }}</p></section>
+      </div>
     </div>
   </main>
 </template>

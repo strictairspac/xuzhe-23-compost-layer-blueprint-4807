@@ -1,5 +1,5 @@
 export type InputValue = string | number
-export type Field = { key: string; label: string; type: 'number' | 'text' | 'select'; unit?: string; min?: number; max?: number; step?: number; options?: string[] }
+export type Field = { key: string; label: string; type: 'number' | 'text' | 'select'; unit?: string; min?: number; max?: number; step?: string | number; options?: string[]; optional?: boolean }
 export type Item = { id: string; name: string; group: string; values: Record<string, InputValue>; note: string }
 export type Scenario = { name: string; description: string; values: Record<string, InputValue> }
 export type Tone = 'good' | 'warn' | 'neutral'
@@ -10,10 +10,47 @@ export type PlotBlock = { x: number; y: number; width: number; height: number; l
 export type PlotPath = { points: [number, number][]; tone?: Tone }
 export type PlotLayout = { width: number; height: number; blocks?: PlotBlock[]; paths?: PlotPath[] }
 export type Plot = { title: string; unit: string; marks: Mark[]; variant: 'bars' | 'line' | 'range' | 'matrix' | 'stack'; layout?: PlotLayout }
-export type Result = { headline: string; summary: string; metrics: Metric[]; findings: Finding[]; plot: Plot }
+
+// 稳健试配结论：在各袋含水率区间的任意组合下都成立的称量方案
+export type RescueOption = {
+  itemId: string
+  name: string
+  moistureLow: number
+  moistureHigh: number
+  bagLow: number
+  bagHigh: number
+}
+export type RobustReport = {
+  robust: boolean
+  corners: number
+  ranges: { itemId: string; name: string; low: number; high: number; measured: boolean }[]
+  worstRatio: { low: number; high: number }
+  worstMoisture: { low: number; high: number }
+  rescue: RescueOption[]
+}
+export type Result = {
+  headline: string
+  summary: string
+  metrics: Metric[]
+  findings: Finding[]
+  plot: Plot
+  robust?: RobustReport
+}
 export type Parameters = Record<string, InputValue>
 
 export type Role = 'operator' | 'reviewer' | 'reader'
-export type Snapshot = { id: string; at: string; scenario: string; parameters: Parameters; inputs: string[]; result: Result }
+export type RunStatus = 'active' | 'invalid'
+export type Snapshot = {
+  id: string
+  at: string
+  scenario: string
+  parameters: Parameters
+  inputs: string[]
+  inputItems: { id: string; name: string; moistureLow: number; moistureHigh: number; measured: boolean }[]
+  result: Result
+  status: RunStatus
+  invalidReason?: string
+  recomputedFrom?: string
+}
 export type Handoff = { runId: string; at: string; note: string }
 export type State = { items: Item[]; runs: Snapshot[]; handoffs: Handoff[]; role: Role }

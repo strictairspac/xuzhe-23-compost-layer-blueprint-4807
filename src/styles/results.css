@@ -36,3 +36,26 @@
 .plot-diagram polyline { stroke: var(--accent); stroke-width: 2.5px; fill: none; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .plot-diagram polyline[data-tone=neutral] { stroke: var(--muted); stroke-dasharray: 6 5; }
 .plot-diagram polyline[data-tone=warn] { stroke: var(--warn); }
+
+.moisture-box { border: 1px solid var(--line); background: var(--bg); padding: 13px 14px; margin: 4px 0; }
+.moisture-box legend { padding: 0 6px; font-weight: 600; font-size: 13px; color: var(--accent); }
+.moisture-hint { font-size: 13px; margin-bottom: 10px; }
+.moisture-hint strong { font-family: var(--code); color: var(--fg); }
+.moisture-row { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px; align-items: end; }
+
+.robust-note { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 14px; }
+.robust-note strong { color: var(--accent); font-size: 14px; }
+.robust-note p { font-size: 13px; margin: 6px 0 10px; }
+.range-chips { list-style: none; padding: 0; margin: 0; display: grid; gap: 7px; }
+.range-chips li { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; border-bottom: 1px dashed var(--line); padding-bottom: 6px; }
+.rescue-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; }
+.rescue-list li { display: flex; justify-content: space-between; align-items: start; gap: 12px; border: 1px solid var(--line); padding: 11px 13px; background: var(--bg); }
+.rescue-list li[data-primary=true] { border-left: 4px solid var(--warn); }
+.rescue-list h3 { font-size: 14px; margin-bottom: 3px; }
+.rescue-list p { margin: 0; font-size: 12px; }
+
+.invalid-banner { border-left: 4px solid var(--warn); }
+.invalid-banner.compact { background: var(--bg); padding: 13px 15px; margin-bottom: 12px; }
+.invalid-banner.compact p { font-size: 13px; }
+.run-choice-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.range-hint { font-size: 14px; margin-top: -8px; margin-bottom: 20px; }
